@@ -1,6 +1,6 @@
 # of2312-jupyter
 
-Build up of2312-jupyter image and container with graphic capabilities from openFOAM2312 image.
+Build up of2312-jupyter image from openfoam-default:2312 image.
 
 - OpenFOAM 2312, Python 3.10.12, Paraview 6.0.0, PyFOAM 2023.7
 - OpenModelica 1.25.1, OMPython
