@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: of2312-jupyter
+    container_name: of2312-jupyter
+    tty: true
+    restart: always
+    user: 1000:1000
+    environment:
+      - DISPLAY=${DISPLAY}
+      - XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR
+      - WAYLAND_DISPLAY=$WAYLAND_DISPLAY
+      - PULSE_SERVER=$PULSE_SERVER
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR
+      - /mnt/wslg:/mnt/wslg
+      - ${HOME}/workspace:/home/openfoam/workspace
+      - ${HOME}/settings/jupyter:/home/openfoam/.jupyter
+      - ${HOME}/settings/modelica:/home/openfoam/.openmodelica
+    ports:
+      - 9999:8888
+    expose:
+      - "8888"

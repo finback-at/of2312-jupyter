@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    image: of2312-jupyter
+    container_name: of2312-jupyter
+    tty: true
+    restart: always
+    privileged: true
+    runtime: nvidia
+    user: 1000:1000
+    environment:
+      - DISPLAY=${DISPLAY}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR
+      - ${HOME}/workspace:/home/openfoam/workspace
+      - ${HOME}/settings/jupyter:/home/openfoam/.jupyter
+      - ${HOME}/settings/modelica:/home/openfoam/.openmodelica
+    ports:
+      - 9999:8888
+    expose:
+      - "8888"
